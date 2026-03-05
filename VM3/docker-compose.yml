@@ -1,0 +1,14 @@
+  uptime-kuma:
+    image: louislam/uptime-kuma:latest
+    container_name: uptime-kuma
+    restart: always
+    volumes:
+      - ./uptime-kuma_data:/app/data
+    networks:
+      - logging-net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.monitoring.rule=Host(`monitoring.local`)"
+      - "traefik.http.routers.monitoring.entrypoints=websecure"
+      - "traefik.http.routers.monitoring.tls=true"
+      - "traefik.http.services.monitoring.loadbalancer.server.port=3001"
